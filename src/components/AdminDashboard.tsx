@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { AdminMaterialForm } from "@/components/AdminMaterialForm";
 import { SupabaseStatusCard } from "@/components/SupabaseStatusCard";
+import { TeacherLogoutButton } from "@/components/TeacherLogoutButton";
 import { getSubjectBySlug } from "@/lib/subjects";
 import { getSupabaseBrowserClient, getSupabaseEnv } from "@/lib/supabase/client";
 import { deleteNoteImage } from "@/lib/supabase/storage";
@@ -52,6 +53,7 @@ interface AdminDataPayload {
   subjects: DbSubject[];
   topics: DbTopic[];
   materials: MaterialWithRelations[];
+  teacherEmail: string | null;
   error: string | null;
 }
 
@@ -62,12 +64,14 @@ async function fetchAdminData(): Promise<AdminDataPayload> {
       subjects: [],
       topics: [],
       materials: [],
+      teacherEmail: null,
       error: "Konfigurasi Supabase (.env.local) belum siap.",
     };
   }
 
   const supabase = getSupabaseBrowserClient();
-  const [subjectsRes, topicsRes, materialsRes] = await Promise.all([
+  const [userRes, subjectsRes, topicsRes, materialsRes] = await Promise.all([
+    supabase.auth.getUser(),
     supabase
       .from("subjects")
       .select("*")
@@ -90,6 +94,7 @@ async function fetchAdminData(): Promise<AdminDataPayload> {
       subjects: [],
       topics: [],
       materials: [],
+      teacherEmail: userRes.data.user?.email ?? null,
       error: firstError.message,
     };
   }
@@ -129,7 +134,13 @@ async function fetchAdminData(): Promise<AdminDataPayload> {
     };
   });
 
-  return { subjects, topics, materials, error: null };
+  return {
+    subjects,
+    topics,
+    materials,
+    teacherEmail: userRes.data.user?.email ?? null,
+    error: null,
+  };
 }
 
 export function AdminDashboard() {
@@ -137,6 +148,7 @@ export function AdminDashboard() {
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [teacherEmail, setTeacherEmail] = useState<string | null>(null);
   const [subjects, setSubjects] = useState<DbSubject[]>([]);
   const [topics, setTopics] = useState<DbTopic[]>([]);
   const [materials, setMaterials] = useState<MaterialWithRelations[]>([]);
@@ -169,6 +181,7 @@ export function AdminDashboard() {
       setSubjects(data.subjects);
       setTopics(data.topics);
       setMaterials(data.materials);
+      setTeacherEmail(data.teacherEmail);
       setLoadError(data.error);
       setLoading(false);
     });
@@ -183,6 +196,7 @@ export function AdminDashboard() {
     setSubjects(data.subjects);
     setTopics(data.topics);
     setMaterials(data.materials);
+    setTeacherEmail(data.teacherEmail);
     setLoadError(data.error);
     setLoading(false);
   }, []);
@@ -281,10 +295,16 @@ export function AdminDashboard() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {teacherEmail && (
+            <span className="hidden rounded-xl border border-[#1E1F23]/20 bg-white px-3 py-2 text-xs font-medium text-slate-700 lg:inline-flex">
+              {teacherEmail}
+            </span>
+          )}
+
           <button
             type="button"
             onClick={() => setShowStatusCard((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-[#C7EEFF] sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3.5 py-2 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-[#C7EEFF] sm:text-sm"
           >
             <Database className="h-4 w-4" />
             <span>{showStatusCard ? "Tutup Status DB" : "Status Supabase"}</span>
@@ -299,7 +319,7 @@ export function AdminDashboard() {
                 setEditingMaterial(null);
                 setView("create");
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#EA582C] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#D8491E] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#EA582C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D8491E] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
             >
               <Plus className="h-4 w-4" />
               <span>Tambah Materi</span>
@@ -311,12 +331,14 @@ export function AdminDashboard() {
                 setView("list");
                 setEditingMaterial(null);
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-4 py-2.5 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-slate-100 sm:text-sm"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-4 py-2 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-slate-100 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Kembali ke Daftar</span>
             </button>
           )}
+
+          <TeacherLogoutButton />
         </div>
       </div>
 
