@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1e1f23;
+  --canvas: #faf8f3;
+  --surface: #ffffff;
+  --coral: #ea582c;
+  --coral-hover: #d8491e;
+  --butter: #ffe27a;
+  --lavender: #dfc8ff;
+  --sky: #c7eeff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-coral: var(--coral);
+  --color-butter: var(--butter);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.markdown-math .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
