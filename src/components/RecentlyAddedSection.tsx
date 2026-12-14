@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { ClipboardCheck, Clock, FileText, Sparkles, Video } from "lucide-react";
 
 export type RecentlyAddedCategory = "Recording" | "Materi" | "Latihan Soal";
@@ -90,28 +90,27 @@ export function RecentlyAddedSection() {
           (item) => item.category === selectedCategory
         );
 
-  // Repeat base group items when filtered so a single half-track always spans wide viewports seamlessly
+  // Pastikan 1 set dasar selalu lebih lebar dari layar desktop sekalipun difilter ke 2 item
   const repeatCount =
     visibleItems.length <= 2 ? 3 : visibleItems.length <= 4 ? 2 : 1;
-  const groupItems = Array.from({ length: repeatCount }, (_, rIdx) =>
+  const baseSet = Array.from({ length: repeatCount }, (_, rIdx) =>
     visibleItems.map((item) => ({
       ...item,
-      loopKey: `${item.id}-r${rIdx}`,
+      setKey: `${item.id}-r${rIdx}`,
     }))
   ).flat();
 
-  const durationSeconds = Math.max(22, groupItems.length * 5.5);
-
-  const trackStyle = {
-    "--marquee-duration": `${durationSeconds}s`,
-    animationPlayState: isPausedByTouch ? "paused" : undefined,
-  } as CSSProperties;
+  // Gandakan persis 2 kali di dalam satu .marquee-track yang sama agar geser -50% loop sempurna
+  const doubledTrackItems = [
+    ...baseSet.map((item) => ({ ...item, trackKey: `first-${item.setKey}`, isClone: false })),
+    ...baseSet.map((item) => ({ ...item, trackKey: `second-${item.setKey}`, isClone: true })),
+  ];
 
   return (
     <section
       id="recently-added"
       aria-labelledby="heading-recently-added"
-      className="rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-6"
+      className="min-w-0 overflow-hidden rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-6"
     >
       {/* Header Row + Filter Pills */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -157,93 +156,56 @@ export function RecentlyAddedSection() {
         </div>
       </div>
 
-      {/* Seamless Auto-Scrolling Horizontal Marquee (Purely Informative Cards) */}
+      {/* Infinite Auto-Scrolling Horizontal Marquee */}
       <div
         key={selectedCategory}
+        data-paused={isPausedByTouch ? "true" : "false"}
         onTouchStart={() => setIsPausedByTouch(true)}
         onTouchEnd={() => setIsPausedByTouch(false)}
         onTouchCancel={() => setIsPausedByTouch(false)}
-        className="marquee-viewport animate-filter-enter relative mt-5 overflow-hidden py-1.5"
+        className="marquee-container animate-filter-enter mt-5 py-1.5"
       >
         {/* Subtle Left & Right Fade Gradients */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-7 bg-gradient-to-r from-white to-transparent sm:w-14"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-14"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-7 bg-gradient-to-l from-white to-transparent sm:w-14"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-14"
         />
 
-        <div className="marquee-track" style={trackStyle}>
-          {/* Track Half A */}
-          <div className="flex shrink-0 items-stretch gap-4 pr-4">
-            {groupItems.map((item) => {
-              const style = getCategoryStyle(item.category);
-              const Icon = style.icon;
+        <div className="marquee-track">
+          {doubledTrackItems.map((item) => {
+            const style = getCategoryStyle(item.category);
+            const Icon = style.icon;
 
-              return (
-                <article
-                  key={`a-${item.loopKey}`}
-                  className="card-interactive flex w-[270px] shrink-0 flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] p-4 sm:w-[310px] sm:p-5"
-                >
-                  <div>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] px-2.5 py-1 text-[11px] font-bold text-[#1E1F23] ${style.badgeBg}`}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                      <span>{item.category}</span>
-                    </span>
+            return (
+              <article
+                key={item.trackKey}
+                aria-hidden={item.isClone ? "true" : undefined}
+                className="card-interactive mr-4 flex w-[270px] shrink-0 flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] p-4 sm:w-[310px] sm:p-5"
+              >
+                <div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] px-2.5 py-1 text-[11px] font-bold text-[#1E1F23] ${style.badgeBg}`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{item.category}</span>
+                  </span>
 
-                    <h3 className="font-heading mt-3 text-base font-bold leading-snug text-[#1E1F23]">
-                      {item.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-heading mt-3 text-base font-bold leading-snug text-[#1E1F23]">
+                    {item.title}
+                  </h3>
+                </div>
 
-                  <div className="mt-4 flex items-center gap-1.5 border-t border-[#1E1F23]/12 pt-3 text-xs font-medium text-slate-600">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-[#EA582C]" />
-                    <span>{item.meta}</span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Track Half B (Exact duplicate for seamless -50% translate3d loop) */}
-          <div
-            aria-hidden="true"
-            className="marquee-duplicate flex shrink-0 items-stretch gap-4 pr-4"
-          >
-            {groupItems.map((item) => {
-              const style = getCategoryStyle(item.category);
-              const Icon = style.icon;
-
-              return (
-                <article
-                  key={`b-${item.loopKey}`}
-                  className="card-interactive flex w-[270px] shrink-0 flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] p-4 sm:w-[310px] sm:p-5"
-                >
-                  <div>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] px-2.5 py-1 text-[11px] font-bold text-[#1E1F23] ${style.badgeBg}`}
-                    >
-                      <Icon className="h-3.5 w-3.5" />
-                      <span>{item.category}</span>
-                    </span>
-
-                    <h3 className="font-heading mt-3 text-base font-bold leading-snug text-[#1E1F23]">
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-1.5 border-t border-[#1E1F23]/12 pt-3 text-xs font-medium text-slate-600">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-[#EA582C]" />
-                    <span>{item.meta}</span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                <div className="mt-4 flex items-center gap-1.5 border-t border-[#1E1F23]/12 pt-3 text-xs font-medium text-slate-600">
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-[#EA582C]" />
+                  <span>{item.meta}</span>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

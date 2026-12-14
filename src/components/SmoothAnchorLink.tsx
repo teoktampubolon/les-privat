@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { smoothScrollToId } from "@/lib/smooth-scroll";
 
 interface SmoothAnchorLinkProps {
@@ -22,29 +22,32 @@ function extractHashId(href: string): string | null {
 export function SmoothAnchorLink({
   href,
   offset = 80,
-  duration = 850,
+  duration = 900,
   className = "",
   children,
 }: SmoothAnchorLinkProps) {
+  const router = useRouter();
+
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     const targetId = extractHashId(href);
     if (!targetId) return;
 
-    const targetPath = href.startsWith("#")
-      ? window.location.pathname
-      : href.split("#")[0] || "/";
+    e.preventDefault();
+    e.stopPropagation();
 
-    const isSamePage = window.location.pathname === targetPath;
-    if (isSamePage && document.getElementById(targetId)) {
-      e.preventDefault();
+    if (document.getElementById(targetId)) {
       smoothScrollToId(targetId, { offset, duration });
       window.history.replaceState(null, "", `#${targetId}`);
+      return;
     }
+
+    const targetPath = href.startsWith("#") ? "/" : href.split("#")[0] || "/";
+    router.push(`${targetPath}#${targetId}`);
   }
 
   return (
-    <Link href={href} onClick={handleClick} className={className}>
+    <a href={href} onClick={handleClick} className={className}>
       {children}
-    </Link>
+    </a>
   );
 }

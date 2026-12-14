@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!hash) return;
 
     const timer = window.setTimeout(() => {
-      smoothScrollToId(hash, { offset: 80, duration: 850 });
+      smoothScrollToId(hash, { offset: 80, duration: 900 });
     }, 80);
 
     return () => window.clearTimeout(timer);
@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Main Warm Ivory Canvas */}
-        <div className="flex flex-1 flex-col overflow-x-hidden bg-[#FAF8F3] pb-20 md:rounded-[24px] md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden bg-[#FAF8F3] pb-20 md:rounded-[24px] md:pb-0">
           {/* Top Header Bar */}
           <header className="border-b border-[#1E1F23]/12 bg-[#FAF8F3]/95 px-4 py-3.5 backdrop-blur-xs sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -208,7 +208,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {/* Page Content */}
-          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
+          <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">
             {children}
           </main>
 

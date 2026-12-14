@@ -16,6 +16,16 @@ export function cancelActiveSmoothScroll(): void {
   }
 }
 
+const SCROLL_INTERRUPT_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+]);
+
 export function smoothScrollToId(
   targetId: string,
   options?: { offset?: number; duration?: number }
@@ -28,42 +38,48 @@ export function smoothScrollToId(
   if (!targetEl) return false;
 
   const offset = options?.offset ?? 80;
-  const duration = options?.duration ?? 850;
+  const duration = options?.duration ?? 900;
 
+  const startY = window.scrollY || window.pageYOffset || 0;
   const targetTop = Math.max(
     0,
-    targetEl.getBoundingClientRect().top + window.scrollY - offset
+    targetEl.getBoundingClientRect().top + startY - offset
   );
 
   cancelActiveSmoothScroll();
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo({
-      top: targetTop,
-      behavior: "instant" as ScrollBehavior,
-    });
-    return true;
-  }
-
-  const startY = window.scrollY;
   const distance = targetTop - startY;
   if (Math.abs(distance) < 1) return true;
 
-  const stopOnUserInput = () => {
-    cancelActiveSmoothScroll();
+  let startTime: number | null = null;
+
+  const onWheel = () => {
+    if (startTime !== null && performance.now() - startTime > 120) {
+      cancelActiveSmoothScroll();
+    }
   };
 
-  window.addEventListener("wheel", stopOnUserInput, { passive: true });
-  window.addEventListener("touchstart", stopOnUserInput, { passive: true });
-  window.addEventListener("keydown", stopOnUserInput, { passive: true });
+  const onTouchMove = () => {
+    if (startTime !== null && performance.now() - startTime > 120) {
+      cancelActiveSmoothScroll();
+    }
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (SCROLL_INTERRUPT_KEYS.has(e.key)) {
+      cancelActiveSmoothScroll();
+    }
+  };
+
+  window.addEventListener("wheel", onWheel, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("keydown", onKeyDown, { passive: true });
 
   cleanupInterruptListeners = () => {
-    window.removeEventListener("wheel", stopOnUserInput);
-    window.removeEventListener("touchstart", stopOnUserInput);
-    window.removeEventListener("keydown", stopOnUserInput);
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("keydown", onKeyDown);
   };
-
-  let startTime: number | null = null;
 
   const step = (timestamp: number) => {
     if (startTime === null) {
