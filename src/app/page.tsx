@@ -1,14 +1,11 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Atom,
   FileText,
-  FlaskConical,
   GraduationCap,
   Image as ImageIcon,
   PlayCircle,
   Search,
-  Sigma,
   Sparkles,
 } from "lucide-react";
 import { RecentlyAddedSection } from "@/components/RecentlyAddedSection";
@@ -48,24 +45,8 @@ const FORMAT_ITEMS = [
 export default function HomePage() {
   return (
     <div className="space-y-7">
-      {/* Compact Intro Hero with Subtle Ambient Floating Shapes */}
+      {/* Compact Intro Hero */}
       <section className="relative overflow-hidden rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-7">
-        {/* Decorative Ambient Floating Shapes */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 select-none overflow-hidden"
-        >
-          <span className="animate-float-slow absolute -top-3 right-28 hidden h-11 w-11 items-center justify-center rounded-2xl border border-[#1E1F23]/20 bg-[#FFE27A]/60 text-[#1E1F23]/70 sm:flex">
-            <Atom className="h-5 w-5" />
-          </span>
-          <span className="animate-float-delayed absolute right-8 bottom-3 hidden h-10 w-10 items-center justify-center rounded-xl border border-[#1E1F23]/20 bg-[#DFC8FF]/60 text-[#1E1F23]/70 lg:flex">
-            <Sigma className="h-4.5 w-4.5" />
-          </span>
-          <span className="animate-float-slow absolute top-5 right-6 hidden h-9 w-9 items-center justify-center rounded-xl border border-[#1E1F23]/20 bg-[#C7EEFF]/70 text-[#1E1F23]/70 md:flex">
-            <FlaskConical className="h-4 w-4" />
-          </span>
-        </div>
-
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] bg-[#FFE27A] px-3 py-1 text-xs font-semibold text-[#1E1F23]">

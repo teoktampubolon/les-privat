@@ -75,15 +75,6 @@ body {
   }
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 .animate-float-slow {
   will-change: transform;
   animation: floatSlow 7s ease-in-out infinite;
@@ -103,6 +94,7 @@ body {
   position: relative;
   overflow: hidden;
   width: 100%;
+  touch-action: pan-y;
 }
 
 .marquee-track {
@@ -111,12 +103,6 @@ body {
   flex-wrap: nowrap;
   width: max-content;
   will-change: transform;
-  animation: marqueeScroll 28s linear infinite;
-}
-
-.marquee-container:hover .marquee-track,
-.marquee-container[data-paused="true"] .marquee-track {
-  animation-play-state: paused;
 }
 
 .scroll-reveal {
