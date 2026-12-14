@@ -264,9 +264,9 @@ export function TutoringRegistrationSection() {
                   return (
                     <label
                       key={subject}
-                      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                      className={`btn-interactive inline-flex cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-3.5 py-2 text-xs font-semibold sm:text-sm ${
                         checked
-                          ? "border-[#1E1F23] bg-[#DFC8FF] text-[#1E1F23]"
+                          ? "border-[#1E1F23] bg-[#DFC8FF] text-[#1E1F23] shadow-xs"
                           : "border-[#1E1F23]/30 bg-[#FAF8F3] text-[#1E1F23] hover:border-[#1E1F23] hover:bg-white"
                       }`}
                     >
@@ -342,7 +342,7 @@ export function TutoringRegistrationSection() {
                       type="button"
                       onClick={() => handleChipClick(chip)}
                       aria-pressed={active}
-                      className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      className={`btn-interactive cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                         active
                           ? "border-[#1E1F23] bg-[#1E1F23] text-white"
                           : "border-[#1E1F23]/25 bg-[#FAF8F3] text-[#1E1F23] hover:border-[#1E1F23] hover:bg-[#C7EEFF]"
@@ -359,7 +359,7 @@ export function TutoringRegistrationSection() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8491E]"
+                className="btn-interactive inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#D8491E]"
               >
                 <MessageCircle className="h-4.5 w-4.5" />
                 <span>Lanjut Diskusi Jadwal di WhatsApp</span>

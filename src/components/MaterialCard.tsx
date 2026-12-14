@@ -37,7 +37,7 @@ export function MaterialCard({
   return (
     <Link
       href={`/materi/${material.id}`}
-      className="group flex cursor-pointer flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 transition-colors duration-150 hover:bg-[#FAF8F3]"
+      className="card-interactive group flex cursor-pointer flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 hover:bg-[#FAF8F3]"
     >
       <div>
         {/* Top Badges */}

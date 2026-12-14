@@ -1,13 +1,18 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Atom,
   FileText,
+  FlaskConical,
   GraduationCap,
   Image as ImageIcon,
   PlayCircle,
   Search,
+  Sigma,
   Sparkles,
 } from "lucide-react";
+import { RecentlyAddedSection } from "@/components/RecentlyAddedSection";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SubjectBentoSection } from "@/components/SubjectBentoSection";
 import { TutoringRegistrationSection } from "@/components/TutoringRegistrationSection";
 import { siteConfig } from "@/lib/site-config";
@@ -42,9 +47,25 @@ const FORMAT_ITEMS = [
 export default function HomePage() {
   return (
     <div className="space-y-7">
-      {/* Compact Intro Hero */}
-      <section className="rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-7">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      {/* Compact Intro Hero with Subtle Ambient Floating Shapes */}
+      <section className="relative overflow-hidden rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-7">
+        {/* Decorative Ambient Floating Shapes */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+        >
+          <span className="animate-float-slow absolute -top-3 right-28 hidden h-11 w-11 items-center justify-center rounded-2xl border border-[#1E1F23]/20 bg-[#FFE27A]/60 text-[#1E1F23]/70 sm:flex">
+            <Atom className="h-5 w-5" />
+          </span>
+          <span className="animate-float-delayed absolute right-8 bottom-3 hidden h-10 w-10 items-center justify-center rounded-xl border border-[#1E1F23]/20 bg-[#DFC8FF]/60 text-[#1E1F23]/70 lg:flex">
+            <Sigma className="h-4.5 w-4.5" />
+          </span>
+          <span className="animate-float-slow absolute top-5 right-6 hidden h-9 w-9 items-center justify-center rounded-xl border border-[#1E1F23]/20 bg-[#C7EEFF]/70 text-[#1E1F23]/70 md:flex">
+            <FlaskConical className="h-4 w-4" />
+          </span>
+        </div>
+
+        <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] bg-[#FFE27A] px-3 py-1 text-xs font-semibold text-[#1E1F23]">
               <Sparkles className="h-3.5 w-3.5" />
@@ -63,21 +84,21 @@ export default function HomePage() {
           <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
             <a
               href="#daftar-les"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8491E]"
+              className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#D8491E]"
             >
               <span>Daftar Les Privat</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#mata-pelajaran"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FFE27A] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] transition-colors hover:bg-[#ffd647]"
+              className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FFE27A] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] hover:bg-[#ffd647]"
             >
               <span>Mulai Belajar</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/cari"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] transition-colors hover:bg-[#C7EEFF]"
+              className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] hover:bg-[#C7EEFF]"
             >
               <Search className="h-4 w-4" />
               <span>Jelajahi Semua Materi</span>
@@ -87,13 +108,21 @@ export default function HomePage() {
       </section>
 
       {/* 3 Pastel Subject Cards with Interactive Filter Pills */}
-      <SubjectBentoSection />
+      <ScrollReveal>
+        <SubjectBentoSection />
+      </ScrollReveal>
+
+      {/* Recently Added Activity Feed (Purely Informative) */}
+      <ScrollReveal delayMs={60}>
+        <RecentlyAddedSection />
+      </ScrollReveal>
 
       {/* Bottom Split Bento: Formats List (Left) + Dark Teacher Spotlight (Right) */}
-      <section
-        aria-label="Format materi dan profil pengajar"
-        className="grid grid-cols-1 gap-5 lg:grid-cols-12"
-      >
+      <ScrollReveal delayMs={80}>
+        <section
+          aria-label="Format materi dan profil pengajar"
+          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+        >
         {/* Left: Structured Format List Card */}
         <div className="rounded-2xl border-[1.5px] border-[#1E1F23] bg-white p-5 sm:p-6 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -168,7 +197,7 @@ export default function HomePage() {
         </div>
 
         {/* Right: Dark Charcoal Teacher Spotlight Card */}
-        <aside className="flex flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#25262A] p-6 text-white lg:col-span-4">
+        <aside className="card-interactive flex flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#25262A] p-6 text-white lg:col-span-4">
           <div>
             <p className="text-xs font-medium text-slate-300">
               Platform pribadi dari guru les Anda
@@ -195,17 +224,20 @@ export default function HomePage() {
           <div className="mt-6">
             <a
               href="#daftar-les"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8491E]"
+              className="btn-interactive inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-4 py-3 text-sm font-semibold text-white hover:bg-[#D8491E]"
             >
               <span>Daftar Les Privat</span>
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </aside>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Daftar Les Privat Registration Section */}
-      <TutoringRegistrationSection />
+      <ScrollReveal delayMs={100}>
+        <TutoringRegistrationSection />
+      </ScrollReveal>
     </div>
   );
 }
