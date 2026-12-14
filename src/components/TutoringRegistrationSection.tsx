@@ -219,7 +219,7 @@ export function TutoringRegistrationSection() {
                     if (error) setError(null);
                   }}
                   placeholder="Nama lengkap / panggilan"
-                  className="w-full rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:bg-white focus:outline-none"
+                  className="input-interactive w-full rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:bg-white focus:outline-none"
                   required
                 />
               </div>
@@ -238,7 +238,7 @@ export function TutoringRegistrationSection() {
                     setKelas(e.target.value);
                     if (error) setError(null);
                   }}
-                  className="w-full cursor-pointer rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium text-[#1E1F23] focus:bg-white focus:outline-none"
+                  className="input-interactive w-full cursor-pointer rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-3.5 py-2.5 text-sm font-medium text-[#1E1F23] focus:bg-white focus:outline-none"
                   required
                 >
                   <option value="">Pilih kelas...</option>
@@ -308,7 +308,7 @@ export function TutoringRegistrationSection() {
                 value={topik}
                 onChange={(e) => setTopik(e.target.value)}
                 placeholder="contoh Stoikiometri / Trigonometri / Barisan Deret"
-                className="w-full rounded-xl border border-[#1E1F23]/30 bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:border-[#1E1F23] focus:bg-white focus:outline-none"
+                className="input-interactive w-full rounded-xl border border-[#1E1F23]/30 bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:border-[#1E1F23] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -327,7 +327,7 @@ export function TutoringRegistrationSection() {
                 value={kebutuhanSesi}
                 onChange={(e) => setKebutuhanSesi(e.target.value)}
                 placeholder="Tulis kebutuhanmu atau klik pilihan cepat di bawah..."
-                className="w-full rounded-xl border border-[#1E1F23]/30 bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:border-[#1E1F23] focus:bg-white focus:outline-none"
+                className="input-interactive w-full rounded-xl border border-[#1E1F23]/30 bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#1E1F23] placeholder:text-slate-400 focus:border-[#1E1F23] focus:bg-white focus:outline-none"
               />
 
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

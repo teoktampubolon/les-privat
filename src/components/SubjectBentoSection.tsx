@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bookmark } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { SUBJECTS, type SubjectSlug } from "@/lib/subjects";
 
@@ -69,77 +70,95 @@ export function SubjectBentoSection() {
             : "md:grid-cols-3"
         }`}
       >
-        {visibleSubjects.map((subject, idx) => (
-          <article
-            key={subject.slug}
-            style={{ animationDelay: `${idx * 55}ms` }}
-            className={`animate-filter-enter card-interactive group flex flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] p-5 sm:p-6 ${subject.cardBg}`}
-          >
-            <div>
-              {/* Top Pill + Icon */}
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold ${subject.pillBg} ${subject.pillText}`}
-                >
-                  <SubjectIcon slug={subject.slug} className="h-3.5 w-3.5" />
-                  <span>{subject.name}</span>
-                </span>
+        {visibleSubjects.map((subject, idx) => {
+          const card = (
+            <article
+              key={subject.slug}
+              style={
+                selected !== "all"
+                  ? { animationDelay: `${idx * 70}ms` }
+                  : undefined
+              }
+              className={`${
+                selected !== "all" ? "animate-filter-enter" : ""
+              } card-interactive group flex h-full flex-col justify-between rounded-2xl border-[1.5px] border-[#1E1F23] p-5 sm:p-6 ${
+                subject.cardBg
+              }`}
+            >
+              <div>
+                {/* Top Pill + Icon */}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold ${subject.pillBg} ${subject.pillText}`}
+                  >
+                    <SubjectIcon slug={subject.slug} className="h-3.5 w-3.5" />
+                    <span>{subject.name}</span>
+                  </span>
 
-                <span
-                  aria-hidden="true"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E1F23]/20 bg-white/50 text-[#1E1F23]"
-                >
-                  <Bookmark className="h-4 w-4" />
-                </span>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E1F23]/20 bg-white/50 text-[#1E1F23]"
+                  >
+                    <Bookmark className="h-4 w-4" />
+                  </span>
+                </div>
+
+                {/* Title & Description */}
+                <h3 className="font-heading mt-4 text-xl font-bold leading-snug text-[#1E1F23]">
+                  {subject.name}: {subject.subtitle}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-[#1E1F23]/80">
+                  {subject.shortDesc}
+                </p>
+
+                {/* Topic Strip & Visual Meter */}
+                <div className="mt-5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#1E1F23]">
+                    <span>Fokus Topik</span>
+                    <span>{subject.sampleTopics.length} topik utama</span>
+                  </div>
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1E1F23]/12">
+                    <div className={`h-full rounded-full ${subject.barFill}`} />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {subject.sampleTopics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="rounded-md border border-[#1E1F23]/20 bg-white/65 px-2 py-0.5 text-[11px] font-medium text-[#1E1F23]"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Title & Description */}
-              <h3 className="font-heading mt-4 text-xl font-bold leading-snug text-[#1E1F23]">
-                {subject.name}: {subject.subtitle}
-              </h3>
+              {/* Bottom Row: Format info + Coral CTA */}
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#1E1F23]/12 pt-4">
+                <span className="text-xs font-semibold text-[#1E1F23]/75">
+                  Video • Catatan • Rumus
+                </span>
 
-              <p className="mt-2 text-sm leading-relaxed text-[#1E1F23]/80">
-                {subject.shortDesc}
-              </p>
-
-              {/* Topic Strip & Visual Meter */}
-              <div className="mt-5">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#1E1F23]">
-                  <span>Fokus Topik</span>
-                  <span>{subject.sampleTopics.length} topik utama</span>
-                </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1E1F23]/12">
-                  <div className={`h-full rounded-full ${subject.barFill}`} />
-                </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {subject.sampleTopics.map((topic) => (
-                    <span
-                      key={topic}
-                      className="rounded-md border border-[#1E1F23]/20 bg-white/65 px-2 py-0.5 text-[11px] font-medium text-[#1E1F23]"
-                    >
-                      {topic}
-                    </span>
-                  ))}
-                </div>
+                <Link
+                  href={`/mapel/${subject.slug}`}
+                  className="btn-interactive inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#EA582C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D8491E] sm:text-sm"
+                >
+                  <span>Buka Materi</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
-            </div>
+            </article>
+          );
 
-            {/* Bottom Row: Format info + Coral CTA */}
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#1E1F23]/12 pt-4">
-              <span className="text-xs font-semibold text-[#1E1F23]/75">
-                Video • Catatan • Rumus
-              </span>
-
-              <Link
-                href={`/mapel/${subject.slug}`}
-                className="btn-interactive inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#EA582C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D8491E] sm:text-sm"
-              >
-                <span>Buka Materi</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </article>
-        ))}
+          return selected === "all" ? (
+            <ScrollReveal key={subject.slug} delayMs={idx * 100} className="h-full">
+              {card}
+            </ScrollReveal>
+          ) : (
+            card
+          );
+        })}
       </div>
     </section>
   );

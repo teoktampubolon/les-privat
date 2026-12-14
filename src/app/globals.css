@@ -25,7 +25,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -8px, 0) rotate(2deg);
+    transform: translate3d(0, -6px, 0) rotate(1.5deg);
   }
 }
 
@@ -60,14 +60,14 @@ body {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, 8px, 0) rotate(-2deg);
+    transform: translate3d(0, 6px, 0) rotate(-1.5deg);
   }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -75,25 +75,48 @@ body {
   }
 }
 
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .animate-float-slow {
-  animation: floatSlow 6.5s ease-in-out infinite;
+  will-change: transform;
+  animation: floatSlow 7s ease-in-out infinite;
 }
 
 .animate-float-delayed {
-  animation: floatSlowReverse 8s ease-in-out 0.9s infinite;
+  will-change: transform;
+  animation: floatSlowReverse 8s ease-in-out 1s infinite;
 }
 
 .animate-filter-enter {
-  animation: fadeInUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  animation: fadeInUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll var(--marquee-duration, 32s) linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
-    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
 .scroll-reveal-visible {
@@ -102,26 +125,25 @@ body {
 }
 
 .card-interactive {
+  will-change: transform;
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
   .card-interactive:hover {
     transform: translate3d(0, -3px, 0);
-    box-shadow: 0 12px 24px -12px rgba(30, 31, 35, 0.18);
   }
 }
 
 .btn-interactive {
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
@@ -134,15 +156,26 @@ body {
   transform: translate3d(0, 0, 0) scale(0.98);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.input-interactive {
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+@media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-delayed,
-  .animate-filter-enter {
+  .animate-filter-enter,
+  .marquee-track {
     animation: none !important;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+
+  .marquee-duplicate {
+    display: none !important;
   }
 
   .scroll-reveal {
@@ -152,8 +185,12 @@ body {
   }
 
   .card-interactive,
-  .btn-interactive {
-    transition: background-color 150ms ease, border-color 150ms ease !important;
+  .btn-interactive,
+  .input-interactive {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease !important;
   }
 
   .card-interactive:hover,

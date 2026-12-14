@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { RecentlyAddedSection } from "@/components/RecentlyAddedSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SmoothAnchorLink } from "@/components/SmoothAnchorLink";
 import { SubjectBentoSection } from "@/components/SubjectBentoSection";
 import { TutoringRegistrationSection } from "@/components/TutoringRegistrationSection";
 import { siteConfig } from "@/lib/site-config";
@@ -82,20 +83,20 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
-            <a
+            <SmoothAnchorLink
               href="#daftar-les"
               className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#D8491E]"
             >
               <span>Daftar Les Privat</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
+            </SmoothAnchorLink>
+            <SmoothAnchorLink
               href="#mata-pelajaran"
               className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FFE27A] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] hover:bg-[#ffd647]"
             >
               <span>Mulai Belajar</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </SmoothAnchorLink>
             <Link
               href="/cari"
               className="btn-interactive inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] hover:bg-[#C7EEFF]"
@@ -149,35 +150,34 @@ export default function HomePage() {
           </div>
 
           <div className="divide-y divide-[#1E1F23]/10">
-            {FORMAT_ITEMS.map((item) => {
+            {FORMAT_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.number}
-                  className="grid grid-cols-1 items-center gap-3 py-4 sm:grid-cols-12"
-                >
-                  <div className="flex items-start gap-3.5 sm:col-span-8">
-                    <span
-                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#1E1F23] text-[#1E1F23] ${item.badgeBg}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-bold text-[#1E1F23] sm:text-base">
-                        {item.number}. {item.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                        {item.subtitle}
-                      </p>
+                <ScrollReveal key={item.number} delayMs={idx * 90}>
+                  <div className="grid grid-cols-1 items-center gap-3 py-4 sm:grid-cols-12">
+                    <div className="flex items-start gap-3.5 sm:col-span-8">
+                      <span
+                        className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#1E1F23] text-[#1E1F23] ${item.badgeBg}`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-[#1E1F23] sm:text-base">
+                          {item.number}. {item.title}
+                        </h3>
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-4 sm:text-right">
+                      <span className="inline-flex rounded-lg border border-[#1E1F23]/20 bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#1E1F23]">
+                        {item.tag}
+                      </span>
                     </div>
                   </div>
-
-                  <div className="sm:col-span-4 sm:text-right">
-                    <span className="inline-flex rounded-lg border border-[#1E1F23]/20 bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#1E1F23]">
-                      {item.tag}
-                    </span>
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -222,13 +222,13 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6">
-            <a
+            <SmoothAnchorLink
               href="#daftar-les"
               className="btn-interactive inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-4 py-3 text-sm font-semibold text-white hover:bg-[#D8491E]"
             >
               <span>Daftar Les Privat</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </SmoothAnchorLink>
           </div>
         </aside>
         </section>

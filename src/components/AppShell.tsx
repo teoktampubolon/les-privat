@@ -14,7 +14,9 @@ import {
   Sigma,
   Sparkles,
 } from "lucide-react";
+import { SmoothAnchorLink } from "@/components/SmoothAnchorLink";
 import { siteConfig } from "@/lib/site-config";
+import { smoothScrollToId } from "@/lib/smooth-scroll";
 import { SUBJECTS } from "@/lib/subjects";
 
 interface NavItem {
@@ -55,6 +57,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [router]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const hash = window.location.hash.replace(/^#/, "").trim();
+    if (!hash) return;
+
+    const timer = window.setTimeout(() => {
+      smoothScrollToId(hash, { offset: 80, duration: 850 });
+    }, 80);
+
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   function handleSecretBrandTap() {
     const now = Date.now();
@@ -182,13 +196,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </button>
                 </form>
 
-                <Link
+                <SmoothAnchorLink
                   href="/#daftar-les"
-                  className="hidden cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3 py-2 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-[#FFE27A] sm:inline-flex"
+                  className="btn-interactive hidden cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3 py-2 text-xs font-semibold text-[#1E1F23] hover:bg-[#FFE27A] sm:inline-flex"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#EA582C]" />
                   <span>Daftar Les</span>
-                </Link>
+                </SmoothAnchorLink>
               </div>
             </div>
           </header>
