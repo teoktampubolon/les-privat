@@ -86,12 +86,21 @@ export interface DbQuizQuestion {
   created_at: string;
 }
 
+export interface QuizWithRelations extends DbQuiz {
+  subject: Pick<DbSubject, "id" | "slug" | "name"> | null;
+  topic: Pick<DbTopic, "id" | "slug" | "name"> | null;
+  material: Pick<DbMaterial, "id" | "title"> | null;
+  question_count: number;
+}
+
 export interface DbQuizAttempt {
   id: string;
   quiz_id: string;
-  student_id: string;
+  student_id: string | null;
+  student_name: string;
   score: number;
   max_score: number;
+  percentage: number;
   answers: Record<string, number>;
   completed_at: string;
 }

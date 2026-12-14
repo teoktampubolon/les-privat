@@ -1,11 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
+import { AdminNavTabs } from "@/components/AdminNavTabs";
 import { TeacherLogoutButton } from "@/components/TeacherLogoutButton";
 import { createSupabaseAuthServerClient } from "@/lib/supabase/auth-server";
 
 async function AdminAuthGate({ children }: { children: React.ReactNode }) {
+  await connection();
   const supabase = await createSupabaseAuthServerClient();
 
   if (!supabase) {
@@ -95,7 +98,12 @@ on conflict (id) do update set role = 'teacher';`}
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <AdminNavTabs />
+      {children}
+    </>
+  );
 }
 
 export default function AdminLayout({

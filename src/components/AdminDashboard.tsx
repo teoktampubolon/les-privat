@@ -278,7 +278,7 @@ export function AdminDashboard() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E1F23] bg-[#FFE27A] px-3 py-1 text-xs font-semibold text-[#1E1F23]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Ruang Guru • V1</span>
+            <span>Ruang Guru</span>
           </span>
           <h1 className="font-heading mt-2.5 text-2xl font-bold text-[#1E1F23] sm:text-3xl">
             {view === "list"

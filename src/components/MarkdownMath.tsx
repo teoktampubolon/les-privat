@@ -7,12 +7,43 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import "katex/contrib/mhchem";
 
-export function MarkdownMath({ content }: { content: string }) {
+export function MarkdownMath({
+  content,
+  inline = false,
+}: {
+  content: string;
+  inline?: boolean;
+}) {
   if (!content.trim()) {
+    if (inline) return null;
     return (
       <div className="rounded-xl border border-dashed border-[#1E1F23]/25 bg-[#FAF8F3] p-6 text-center text-sm text-slate-600">
         Belum ada ringkasan teks untuk materi ini.
       </div>
+    );
+  }
+
+  if (inline) {
+    return (
+      <span className="markdown-math inline text-sm leading-relaxed text-inherit">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm, remarkMath]}
+          rehypePlugins={[rehypeKatex]}
+          components={{
+            p: ({ children }) => <span>{children}</span>,
+            strong: ({ children }) => (
+              <strong className="font-bold">{children}</strong>
+            ),
+            code: ({ children }) => (
+              <code className="rounded bg-[#FAF8F3] px-1 py-0.5 font-mono text-[0.9em]">
+                {children}
+              </code>
+            ),
+          }}
+        >
+          {content}
+        </ReactMarkdown>
+      </span>
     );
   }
 
@@ -89,7 +120,9 @@ export function MarkdownMath({ content }: { content: string }) {
             </td>
           ),
         }}
-      />
+      >
+        {content}
+      </ReactMarkdown>
     </div>
   );
 }

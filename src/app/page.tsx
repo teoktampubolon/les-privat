@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SubjectBentoSection } from "@/components/SubjectBentoSection";
+import { TutoringRegistrationSection } from "@/components/TutoringRegistrationSection";
 import { siteConfig } from "@/lib/site-config";
 
 const FORMAT_ITEMS = [
@@ -61,15 +62,22 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
             <a
-              href="#mata-pelajaran"
+              href="#daftar-les"
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8491E]"
+            >
+              <span>Daftar Les Privat</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#mata-pelajaran"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FFE27A] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] transition-colors hover:bg-[#ffd647]"
             >
               <span>Mulai Belajar</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/cari"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] transition-colors hover:bg-[#FFE27A]"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-[#FAF8F3] px-5 py-2.5 text-sm font-semibold text-[#1E1F23] transition-colors hover:bg-[#C7EEFF]"
             >
               <Search className="h-4 w-4" />
               <span>Jelajahi Semua Materi</span>
@@ -145,11 +153,17 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#1E1F23]/25 bg-[#FAF8F3] px-4 py-3 text-xs text-slate-600">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E1F23]/20 bg-[#FAF8F3] px-4 py-3 text-xs text-slate-600">
             <span>
-              <strong className="text-[#1E1F23]">Siap Versi Berikutnya:</strong>{" "}
-              Login murid &amp; guru, latihan soal kuis otomatis, dan grafik perkembangan nilai.
+              <strong className="text-[#1E1F23]">Latihan Soal &amp; Kuis Otomatis:</strong>{" "}
+              Uji pemahaman konsep dengan soal ber-rumus dan pembahasan langsung.
             </span>
+            <Link
+              href="/kuis"
+              className="font-bold text-[#EA582C] transition-colors hover:text-[#D8491E]"
+            >
+              Coba Kuis →
+            </Link>
           </div>
         </div>
 
@@ -179,16 +193,19 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6">
-            <Link
-              href="/admin"
+            <a
+              href="#daftar-les"
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#EA582C] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8491E]"
             >
-              <span>Kelola Materi (Admin)</span>
+              <span>Daftar Les Privat</span>
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </aside>
       </section>
+
+      {/* Daftar Les Privat Registration Section */}
+      <TutoringRegistrationSection />
     </div>
   );
 }

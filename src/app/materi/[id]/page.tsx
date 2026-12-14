@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, FileText, Image as ImageIcon, PlayCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, Clock, FileText, Image as ImageIcon, PlayCircle } from "lucide-react";
 import { MaterialDetailClient } from "@/components/MaterialDetailClient";
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { TopicAccordionSidebar } from "@/components/TopicAccordionSidebar";
 import { getMaterialDetailData } from "@/lib/materials-data";
+import { getQuizzesForMaterial } from "@/lib/quizzes-data";
 import { getSubjectBySlug } from "@/lib/subjects";
 
 async function MaterialDetailContent({
@@ -32,6 +33,10 @@ async function MaterialDetailContent({
   const subjectSlug = material.subject?.slug ?? "fisika";
   const subjectName = material.subject?.name ?? "Mata Pelajaran";
   const subjectMeta = getSubjectBySlug(subjectSlug);
+  const relatedQuizzes = await getQuizzesForMaterial(
+    material.id,
+    material.topic_id
+  );
 
   return (
     <div className="space-y-6">
@@ -125,7 +130,7 @@ async function MaterialDetailContent({
           <MaterialDetailClient material={material} />
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="space-y-5 lg:col-span-4">
           <TopicAccordionSidebar
             subjectName={subjectName}
             currentMaterialId={material.id}
@@ -133,6 +138,29 @@ async function MaterialDetailContent({
             topics={siblingTopics}
             materials={siblingMaterials}
           />
+
+          {relatedQuizzes.length > 0 && (
+            <section className="rounded-2xl border-[1.5px] border-[#1E1F23] bg-[#FFE27A] p-5">
+              <div className="flex items-center gap-2">
+                <ClipboardCheck className="h-4.5 w-4.5 text-[#1E1F23]" />
+                <h2 className="font-heading text-base font-bold text-[#1E1F23]">
+                  Latihan Soal Terkait
+                </h2>
+              </div>
+              <div className="mt-3 space-y-2.5">
+                {relatedQuizzes.map((quiz) => (
+                  <Link
+                    key={quiz.id}
+                    href={`/kuis/${quiz.id}`}
+                    className="flex items-center justify-between gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3.5 py-2.5 text-xs font-bold text-[#1E1F23] transition-colors hover:bg-[#FAF8F3] sm:text-sm"
+                  >
+                    <span className="truncate">{quiz.title}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#EA582C]" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>

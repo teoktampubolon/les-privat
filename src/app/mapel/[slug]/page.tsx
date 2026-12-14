@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, PlusCircle } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { SubjectBrowser } from "@/components/SubjectBrowser";
 import { SubjectIcon } from "@/components/SubjectIcon";
 import { getSubjectPageData } from "@/lib/materials-data";
@@ -76,14 +76,6 @@ async function SubjectPageContent({
               <span className="text-slate-300">•</span>
               <span>{topics.length} Topik</span>
             </div>
-
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E1F23] underline decoration-[#1E1F23]/40 underline-offset-4 hover:text-[#EA582C]"
-            >
-              <PlusCircle className="h-3.5 w-3.5" />
-              <span>Kelola Materi di Admin</span>
-            </Link>
           </div>
         </div>
       </section>

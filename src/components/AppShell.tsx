@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Atom,
   BookOpen,
+  ClipboardCheck,
   Compass,
   FlaskConical,
   LayoutGrid,
   Search,
-  Settings2,
   Sigma,
   Sparkles,
 } from "lucide-react";
@@ -29,6 +29,7 @@ const SIDEBAR_ITEMS: NavItem[] = [
   { href: "/mapel/fisika", label: "Fisika", icon: Atom },
   { href: "/mapel/matematika", label: "Matematika", icon: Sigma },
   { href: "/mapel/kimia", label: "Kimia", icon: FlaskConical },
+  { href: "/kuis", label: "Latihan Kuis", icon: ClipboardCheck },
   { href: "/cari", label: "Cari Materi", icon: Compass },
 ];
 
@@ -36,6 +37,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const tapCountRef = useRef(0);
+  const lastTapTimeRef = useRef(0);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.shiftKey &&
+        e.key.toLowerCase() === "l"
+      ) {
+        e.preventDefault();
+        router.push("/admin");
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [router]);
+
+  function handleSecretBrandTap() {
+    const now = Date.now();
+    if (now - lastTapTimeRef.current > 2000) {
+      tapCountRef.current = 1;
+    } else {
+      tapCountRef.current += 1;
+    }
+    lastTapTimeRef.current = now;
+
+    if (tapCountRef.current >= 5) {
+      tapCountRef.current = 0;
+      router.push("/admin");
+    }
+  }
 
   function handleSearchSubmit(e: FormEvent) {
     e.preventDefault();
@@ -94,21 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
 
-          <div className="flex flex-col items-center gap-2">
-            <Link
-              href="/admin"
-              title="Ruang Guru (Admin)"
-              aria-label="Ruang Guru (Admin)"
-              aria-current={pathname.startsWith("/admin") ? "page" : undefined}
-              className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-150 ${
-                pathname.startsWith("/admin")
-                  ? "bg-[#FFE27A] text-[#1E1F23]"
-                  : "text-slate-300 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <Settings2 className="h-5 w-5" />
-            </Link>
-          </div>
+          <div aria-hidden="true" className="h-4" />
         </aside>
 
         {/* Main Warm Ivory Canvas */}
@@ -163,11 +183,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </form>
 
                 <Link
-                  href="/admin"
+                  href="/#daftar-les"
                   className="hidden cursor-pointer items-center gap-2 rounded-xl border-[1.5px] border-[#1E1F23] bg-white px-3 py-2 text-xs font-semibold text-[#1E1F23] transition-colors hover:bg-[#FFE27A] sm:inline-flex"
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#EA582C]" />
-                  <span>Ruang Guru</span>
+                  <span>Daftar Les</span>
                 </Link>
               </div>
             </div>
@@ -182,7 +202,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <footer className="border-t border-[#1E1F23]/12 px-4 py-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
               <p>
-                <span className="font-semibold text-[#1E1F23]">
+                <span
+                  onClick={handleSecretBrandTap}
+                  className="select-none font-semibold text-[#1E1F23]"
+                >
                   {siteConfig.brandName}
                 </span>{" "}
                 — {siteConfig.tagline}
@@ -198,10 +221,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 ))}
                 <Link
-                  href="/admin"
+                  href="/kuis"
                   className="transition-colors hover:text-[#1E1F23]"
                 >
-                  Admin
+                  Kuis
                 </Link>
               </div>
             </div>
@@ -212,14 +235,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Navigasi seluler"
-        className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-white/10 bg-[#1E1F23] px-2 py-2 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-white/10 bg-[#1E1F23] px-1 py-2 md:hidden"
       >
         {[
           { href: "/", label: "Beranda", icon: LayoutGrid, matchExact: true },
           { href: "/mapel/fisika", label: "Fisika", icon: Atom },
-          { href: "/mapel/matematika", label: "Matematika", icon: Sigma },
+          { href: "/mapel/matematika", label: "Mat", icon: Sigma },
           { href: "/mapel/kimia", label: "Kimia", icon: FlaskConical },
-          { href: "/admin", label: "Admin", icon: Settings2 },
+          { href: "/kuis", label: "Kuis", icon: ClipboardCheck },
         ].map((item) => {
           const Icon = item.icon;
           const active = isActive(item);
@@ -227,7 +250,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[44px] min-w-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-medium transition-colors ${
+              className={`flex min-h-[44px] min-w-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1 text-[10px] font-medium transition-colors ${
                 active
                   ? "bg-[#FFE27A] text-[#1E1F23]"
                   : "text-slate-300 hover:text-white"
